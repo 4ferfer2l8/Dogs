@@ -94,4 +94,44 @@ public class CaminhoDaPista : MonoBehaviour, IDirecaoDaPista
 #endif
         }
     }
+
+    /// Distância percorrida ao longo do caminho até o ponto mais próximo da posição dada.
+    public float ProgressoNoCaminho(Vector3 posicao)
+    {
+        if (waypoints == null || waypoints.Length < 2) return 0f;
+
+        int segmentos = circuitoFechado ? waypoints.Length : waypoints.Length - 1;
+        float menorDistancia2 = float.MaxValue;
+        float progressoNoMelhor = 0f;
+        float acumulado = 0f;
+
+        Vector3 p = posicao; p.y = 0f;
+
+        for (int i = 0; i < segmentos; i++)
+        {
+            Transform a = waypoints[i];
+            Transform b = waypoints[(i + 1) % waypoints.Length];
+            if (a == null || b == null) continue;
+
+            Vector3 pa = a.position; pa.y = 0f;
+            Vector3 pb = b.position; pb.y = 0f;
+
+            Vector3 ab = pb - pa;
+            float tamanho = ab.magnitude;
+            if (tamanho < 0.01f) continue;
+
+            float t = Mathf.Clamp01(Vector3.Dot(p - pa, ab) / (tamanho * tamanho));
+            float distancia2 = (pa + ab * t - p).sqrMagnitude;
+
+            if (distancia2 < menorDistancia2)
+            {
+                menorDistancia2 = distancia2;
+                progressoNoMelhor = acumulado + tamanho * t;
+            }
+
+            acumulado += tamanho;
+        }
+
+        return progressoNoMelhor;
+    }
 }

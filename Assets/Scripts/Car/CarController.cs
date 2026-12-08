@@ -68,6 +68,8 @@ public class CarController : MonoBehaviour
 
     public float GetSpringLength(int i) => springLengths[i];
 
+    public float BonusDeVelocidade { get; set; } = 1f;
+
     
     public void SetInput(float move, float steer)
     {
@@ -145,7 +147,7 @@ public class CarController : MonoBehaviour
     {
         // Só acelera se ainda não chegou na velocidade máxima
         // (ou se o jogador pede o sentido contrário ao que o carro anda).
-        bool underMaxSpeed = Mathf.Abs(currentCarLocalVelocity.z) < CurrentMaxSpeed; // DRIFT: usa o máximo com turbo
+        bool underMaxSpeed = Mathf.Abs(currentCarLocalVelocity.z) < maxSpeed * BonusDeVelocidade; // DRIFT: usa o máximo com turbo
         bool opposingMotion = Mathf.Sign(moveInput) != Mathf.Sign(currentCarLocalVelocity.z);
 
         if (underMaxSpeed || opposingMotion)
