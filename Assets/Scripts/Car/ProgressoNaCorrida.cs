@@ -47,7 +47,6 @@ public class ProgressoNaCorrida : MonoBehaviour
         if (indice == totalDeCheckpoints - 1)
             jaDeuAVoltaCompleta = true;
 
-        Debug.Log($"{name} passou pelo checkpoint {indice}. Próximo: {proximoCheckpoint}. Voltas completas: {voltasCompletas}");
     }
     private IEnumerator VoltarAoMenu()
 {

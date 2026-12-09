@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class MenuPata : MonoBehaviour
 {
-    [SerializeField] private Button[] botoes;
+    [SerializeField] private Selectable[] botoes;   
     [SerializeField] private RectTransform[] pontosDaPata; // mesma ordem dos botões
     [SerializeField] private RectTransform pata;
     [SerializeField] private float velocidade = 20f;

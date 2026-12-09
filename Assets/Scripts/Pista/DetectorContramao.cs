@@ -26,7 +26,6 @@ public class DetectorContramao : MonoBehaviour
     {
         if (fontePista != null && fontePista is not IDirecaoDaPista)
         {
-            Debug.LogWarning($"{fontePista.name} não implementa IDirecaoDaPista.", this);
             fontePista = null;
         }
     }

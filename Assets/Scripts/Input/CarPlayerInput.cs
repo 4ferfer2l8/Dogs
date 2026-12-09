@@ -14,7 +14,6 @@ public bool PodeDirigir
     set
     {
         podeDirigir = value;
-        Debug.Log($"[{name}] PodeDirigir = {value}\n{System.Environment.StackTrace}");
     }
 }
     public bool DriftSegurado { get; private set; }
@@ -31,7 +30,6 @@ private KartRespawn respawn;
 
     // Lista tudo que o asset tem ANTES de procurar, pra aparecer mesmo se faltar alguma
     foreach (var a in playerInput.actions)
-        Debug.Log($"Action no asset: '{a.name}'");
 
     steerAction = playerInput.actions["Steer"];
     throttleAction = playerInput.actions["Throttle"];
@@ -41,7 +39,7 @@ private KartRespawn respawn;
 }
     private void Update()
     {
-        if (driftAction.WasPressedThisFrame()) Debug.Log("Drift apertado | PodeDirigir = " + PodeDirigir);
+        if (driftAction.WasPressedThisFrame()) 
         if (!PodeDirigir)
         {
             DriftSegurado = false;
@@ -60,6 +58,5 @@ private KartRespawn respawn;
     }
     private void Start()
 {
-    Debug.Log("CarPlayerInput rodando em: " + name, this);
 }
 }

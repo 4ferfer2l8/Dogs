@@ -47,6 +47,7 @@ public class MenuDePausa : MonoBehaviour
     // Botão "Configurações"
     public void AbrirConfiguracoes()
     {
+        painelPausa.SetActive(false);
         if (painelConfiguracoes != null) painelConfiguracoes.SetActive(true);
     }
 
@@ -54,6 +55,7 @@ public class MenuDePausa : MonoBehaviour
     public void FecharConfiguracoes()
     {
         if (painelConfiguracoes != null) painelConfiguracoes.SetActive(false);
+        painelPausa.SetActive(true);
     }
 
     // Botão "Voltar ao menu principal"
@@ -66,5 +68,11 @@ public class MenuDePausa : MonoBehaviour
     private void OnDestroy()
     {
         Time.timeScale = 1f;   
+    }
+
+        public void Aplicar()
+    {
+        PlayerPrefs.Save();
+        FecharConfiguracoes();
     }
 }

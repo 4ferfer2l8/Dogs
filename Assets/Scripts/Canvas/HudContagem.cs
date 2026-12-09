@@ -17,7 +17,6 @@ public class HudContagem : MonoBehaviour
     {
         imagem.enabled = false;
         largada = FindFirstObjectByType<LargadaDaCorrida>();
-         Debug.Log($"[HudContagem] largada encontrada? {largada != null}");
         if (largada != null) largada.AoAtualizarContagem += Mostrar;
     }
 
@@ -28,7 +27,6 @@ public class HudContagem : MonoBehaviour
 
     private void Mostrar(string valor)
     {
-         Debug.Log($"[HudContagem] recebeu: '{valor}'");
         if (string.IsNullOrWhiteSpace(valor))
         {
             imagem.enabled = false;
@@ -40,7 +38,6 @@ public class HudContagem : MonoBehaviour
             sprite = spritesNumeros[n];
         else
             sprite = spriteVai;
-              Debug.Log($"[HudContagem] sprite escolhido: {(sprite != null ? sprite.name : "NULL")}");
 
         imagem.sprite = sprite;
         imagem.enabled = sprite != null;

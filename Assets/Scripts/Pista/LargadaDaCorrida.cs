@@ -36,7 +36,6 @@ public class LargadaDaCorrida : MonoBehaviour
 
     private void TentarIniciarContagem()
     {
-        Debug.Log($"[Largada] tentando iniciar | pilotos: {pilotos.Count} | aguardar: {aguardarLiberacao} | liberada: {liberada}");
         if (contagemIniciada) return;
         if (pilotos.Count < jogadoresParaComecar) return;
         if (aguardarLiberacao && !liberada) return;
@@ -47,13 +46,11 @@ public class LargadaDaCorrida : MonoBehaviour
 
     private IEnumerator Contagem()
     {
-        Debug.Log("[Largada] contagem iniciada");
 
         yield return null;
 
         for (int i = segundos; i > 0; i--)
         {
-            Debug.Log($"[Largada] disparando contagem: '{i}'");
             AoAtualizarContagem?.Invoke(i.ToString());
             yield return new WaitForSeconds(1f);
         }
