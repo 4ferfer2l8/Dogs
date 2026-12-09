@@ -25,21 +25,17 @@ public bool PodeDirigir
 private KartRespawn respawn; 
 
     private void Awake()
-{
-    var playerInput = GetComponent<PlayerInput>();
+    {
+        var playerInput = GetComponent<PlayerInput>();
 
-    // Lista tudo que o asset tem ANTES de procurar, pra aparecer mesmo se faltar alguma
-    foreach (var a in playerInput.actions)
-
-    steerAction = playerInput.actions["Steer"];
-    throttleAction = playerInput.actions["Throttle"];
-    driftAction = playerInput.actions["Drift"];
-    respawnAction = playerInput.actions["Respawn"];  
-    respawn = GetComponent<KartRespawn>();   
-}
+        steerAction = playerInput.actions["Steer"];
+        throttleAction = playerInput.actions["Throttle"];
+        driftAction = playerInput.actions["Drift"];
+        respawnAction = playerInput.actions["Respawn"];
+        respawn = GetComponent<KartRespawn>();
+    }
     private void Update()
     {
-        if (driftAction.WasPressedThisFrame()) 
         if (!PodeDirigir)
         {
             DriftSegurado = false;
@@ -47,16 +43,16 @@ private KartRespawn respawn;
             car.SetDrift(false);
             return;
         }
-        if (respawnAction.WasPressedThisFrame()) respawn.VoltarAoCheckpoint();
+
+        if (respawnAction.WasPressedThisFrame() && respawn != null)
+            respawn.VoltarAoCheckpoint();
 
         float steer = steerAction.ReadValue<float>();
         float throttle = throttleAction.ReadValue<float>();
         DriftSegurado = driftAction.IsPressed();
 
-        car.SetInput(throttle, steer);   // mesma ordem de antes: (move, steer)
+        car.SetInput(throttle, steer);
         car.SetDrift(DriftSegurado);
     }
-    private void Start()
-{
-}
+
 }

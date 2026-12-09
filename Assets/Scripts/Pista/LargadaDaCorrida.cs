@@ -47,6 +47,8 @@ public class LargadaDaCorrida : MonoBehaviour
     private IEnumerator Contagem()
     {
 
+        Debug.Log($"[Largada] contagem iniciada | timeScale: {Time.timeScale}");
+
         yield return null;
 
         for (int i = segundos; i > 0; i--)
