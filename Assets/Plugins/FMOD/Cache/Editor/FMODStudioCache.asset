@@ -42,10 +42,10 @@ MonoBehaviour:
   Path: ../../../OneDrive/Documentos/GitHub/Dogs/FMOD/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639313098613564282
+  lastModified: 639324255892867720
   FileSizes:
   - Name: 
-    Value: 1020
+    Value: 1076
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -68,6 +68,7 @@ MonoBehaviour:
   - {fileID: 8649458711463223081}
   - {fileID: 1858665185664669622}
   - {fileID: -6564621281639847850}
+  - {fileID: 3347814872241567131}
   EditorParameters:
   - {fileID: 9089255939320926100}
   MasterBanks:
@@ -75,7 +76,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -6238753004628833291}
   cacheVersion: 131861
-  cacheTime: 639313098613564282
+  cacheTime: 639324255892867720
   SerializableEventsDict:
   - key: event:/SFX/KART/SFX_Kart_Freio
     index: 0
@@ -87,6 +88,8 @@ MonoBehaviour:
     index: 3
   - key: event:/SFX/UI/UI_Crunch_Butao
     index: 4
+  - key: event:/MUS/Mus_Menu
+    index: 5
 --- !u!114 &690446334703058888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,9 +183,36 @@ MonoBehaviour:
   Path: ../../../OneDrive/Documentos/GitHub/Dogs/FMOD/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639313098613529275
+  lastModified: 639324255892857659
   FileSizes: []
   Exists: 1
+--- !u!114 &3347814872241567131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MUS/Mus_Menu
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/MUS/Mus_Menu
+  Guid:
+    Data1: -1527915798
+    Data2: 1111224458
+    Data3: 1612971930
+    Data4: 404598392
+  Banks:
+  - {fileID: 3149126657791397829}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 29696
 --- !u!114 &5035219532015101253
 MonoBehaviour:
   m_ObjectHideFlags: 0
