@@ -1,5 +1,32 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8085166926932965045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/KART/Contagem2
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/KART/Contagem2
+  Guid:
+    Data1: 1629480733
+    Data2: 1124903629
+    Data3: -550945621
+    Data4: 616901136
+  Banks:
+  - {fileID: 3149126657791397829}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 500
 --- !u!114 &-6564621281639847850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27,6 +54,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-6485374374500715522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/KART/Contagem3
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/KART/Contagem3
+  Guid:
+    Data1: -1958051877
+    Data2: 1203826860
+    Data3: -976847724
+    Data4: -2080920601
+  Banks:
+  - {fileID: 3149126657791397829}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 500
 --- !u!114 &-6238753004628833291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42,11 +96,38 @@ MonoBehaviour:
   Path: ../../../OneDrive/Documentos/GitHub/Dogs/FMOD/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639324255892867720
+  lastModified: 639330432256656121
   FileSizes:
   - Name: 
-    Value: 1076
+    Value: 1484
   Exists: 1
+--- !u!114 &-1853197408271509724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/KART/Contagem1
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/KART/Contagem1
+  Guid:
+    Data1: 39767233
+    Data2: 1335679285
+    Data3: -573470825
+    Data4: -157982130
+  Banks:
+  - {fileID: 3149126657791397829}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 500
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,6 +150,13 @@ MonoBehaviour:
   - {fileID: 1858665185664669622}
   - {fileID: -6564621281639847850}
   - {fileID: 3347814872241567131}
+  - {fileID: -8085166926932965045}
+  - {fileID: -1853197408271509724}
+  - {fileID: -6485374374500715522}
+  - {fileID: 3944485623260081759}
+  - {fileID: 6991848774466124806}
+  - {fileID: 3895545105151320502}
+  - {fileID: 2459788367546583783}
   EditorParameters:
   - {fileID: 9089255939320926100}
   MasterBanks:
@@ -76,7 +164,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -6238753004628833291}
   cacheVersion: 131861
-  cacheTime: 639324255892867720
+  cacheTime: 639330432256656121
   SerializableEventsDict:
   - key: event:/SFX/KART/SFX_Kart_Freio
     index: 0
@@ -90,6 +178,20 @@ MonoBehaviour:
     index: 4
   - key: event:/MUS/Mus_Menu
     index: 5
+  - key: event:/SFX/KART/Contagem2
+    index: 6
+  - key: event:/SFX/KART/Contagem1
+    index: 7
+  - key: event:/SFX/KART/Contagem3
+    index: 8
+  - key: event:/SFX/KART/Largada
+    index: 9
+  - key: event:/SFX/KART/SFX_Kart_Drift
+    index: 10
+  - key: event:/SFX/Cavalo/SFX_Cavalo_Impacto
+    index: 11
+  - key: event:/SFX/Cavalo/SFX_Cavalo_Voando
+    index: 12
 --- !u!114 &690446334703058888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,6 +270,33 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &2459788367546583783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Cavalo/SFX_Cavalo_Voando
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Cavalo/SFX_Cavalo_Voando
+  Guid:
+    Data1: -1496326177
+    Data2: 1258935777
+    Data3: 1619293620
+    Data4: -195279628
+  Banks:
+  - {fileID: 3149126657791397829}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2374
 --- !u!114 &3149126657791397829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,7 +312,7 @@ MonoBehaviour:
   Path: ../../../OneDrive/Documentos/GitHub/Dogs/FMOD/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639324255892857659
+  lastModified: 639330432256635841
   FileSizes: []
   Exists: 1
 --- !u!114 &3347814872241567131
@@ -213,6 +342,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 29696
+--- !u!114 &3895545105151320502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Cavalo/SFX_Cavalo_Impacto
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Cavalo/SFX_Cavalo_Impacto
+  Guid:
+    Data1: -1425762526
+    Data2: 1216313785
+    Data3: -2050265206
+    Data4: 1430299224
+  Banks:
+  - {fileID: 3149126657791397829}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 640
+--- !u!114 &3944485623260081759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/KART/Largada
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/KART/Largada
+  Guid:
+    Data1: -219313945
+    Data2: 1131653520
+    Data3: -413705055
+    Data4: 1309928117
+  Banks:
+  - {fileID: 3149126657791397829}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
 --- !u!114 &5035219532015101253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241,6 +424,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 6707
+--- !u!114 &6991848774466124806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/KART/SFX_Kart_Drift
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/KART/SFX_Kart_Drift
+  Guid:
+    Data1: 1753213240
+    Data2: 1226006119
+    Data3: -1676088151
+    Data4: 1561706239
+  Banks:
+  - {fileID: 3149126657791397829}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 503
 --- !u!114 &8649458711463223081
 MonoBehaviour:
   m_ObjectHideFlags: 0

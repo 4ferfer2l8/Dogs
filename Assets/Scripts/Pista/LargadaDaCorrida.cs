@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using FMODUnity;
 
 public class LargadaDaCorrida : MonoBehaviour
 {
@@ -46,7 +47,6 @@ public class LargadaDaCorrida : MonoBehaviour
 
     private IEnumerator Contagem()
     {
-
         Debug.Log($"[Largada] contagem iniciada | timeScale: {Time.timeScale}");
 
         yield return null;
@@ -54,16 +54,34 @@ public class LargadaDaCorrida : MonoBehaviour
         for (int i = segundos; i > 0; i--)
         {
             AoAtualizarContagem?.Invoke(i.ToString());
+
+            switch (i)
+            {
+                case 3:
+                    RuntimeManager.PlayOneShot("event:/SFX/KART/Contagem3");
+                    break;
+
+                case 2:
+                    RuntimeManager.PlayOneShot("event:/SFX/KART/Contagem2");
+                    break;
+
+                case 1:
+                    RuntimeManager.PlayOneShot("event:/SFX/KART/Contagem1");
+                    break;
+            }
+
             yield return new WaitForSeconds(1f);
         }
 
         AoAtualizarContagem?.Invoke("VAI!");
 
+        RuntimeManager.PlayOneShot("event:/SFX/KART/Largada");
+
         foreach (var piloto in pilotos)
             piloto.PodeDirigir = true;
 
         yield return new WaitForSeconds(1f);
+
         AoAtualizarContagem?.Invoke("");
     }
-
 }

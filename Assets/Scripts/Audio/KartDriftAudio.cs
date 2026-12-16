@@ -2,11 +2,17 @@ using UnityEngine;
 using FMODUnity;
 using FMOD.Studio;
 
+[RequireComponent(typeof(CarController))]
+[DisallowMultipleComponent]
 public class KartDriftAudio : MonoBehaviour
 {
     private CarController car;
     private EventInstance driftInstance;
-    private bool tocando;
+
+    private bool driftPlaying;
+
+    private const string DriftEvent =
+        "event:/SFX/KART/SFX_Kart_Drift";
 
     private void Awake()
     {
@@ -15,49 +21,62 @@ public class KartDriftAudio : MonoBehaviour
 
     private void Update()
     {
-        if (car == null) return;
-
-        if (car.IsDrifting && !tocando)
+        if (car.IsDrifting)
         {
-            driftInstance = RuntimeManager.CreateInstance(
-                "event:/SFX/KART/SFX_Kart_Freio"
-            );
+            if (!driftPlaying)
+                StartDrift();
 
-            driftInstance.set3DAttributes(
-                RuntimeUtils.To3DAttributes(gameObject)
-            );
-
-            driftInstance.start();
-            tocando = true;
+            if (driftInstance.isValid())
+            {
+                driftInstance.set3DAttributes(
+                    RuntimeUtils.To3DAttributes(gameObject)
+                );
+            }
         }
-
-        if (tocando)
+        else if (driftPlaying)
         {
-            driftInstance.set3DAttributes(
-                RuntimeUtils.To3DAttributes(gameObject)
-            );
-        }
-
-        if (!car.IsDrifting && tocando)
-        {
-            PararSom();
+            StopDrift();
         }
     }
 
-    private void PararSom()
+    private void StartDrift()
+    {
+        driftInstance =
+            RuntimeManager.CreateInstance(DriftEvent);
+
+        if (!driftInstance.isValid())
+            return;
+
+        driftInstance.set3DAttributes(
+            RuntimeUtils.To3DAttributes(gameObject)
+        );
+
+        driftInstance.setPitch(
+            Random.Range(0.97f, 1.03f)
+        );
+
+        driftInstance.start();
+
+        driftPlaying = true;
+    }
+
+    private void StopDrift()
     {
         if (driftInstance.isValid())
         {
-            driftInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            driftInstance.stop(
+                FMOD.Studio.STOP_MODE.ALLOWFADEOUT
+            );
+
             driftInstance.release();
             driftInstance.clearHandle();
         }
 
-        tocando = false;
+        driftPlaying = false;
     }
 
     private void OnDisable()
     {
-        PararSom();
+        StopDrift();
     }
 }
